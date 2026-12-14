@@ -7,265 +7,296 @@
   <meta name="description" content="Helmi Rezgui is an AI engineer in Tunis. He integrates language models into production APIs at Nexbuild.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;520;680&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #10110f;
-      --surface: #181a16;
-      --ink: #f3f1ea;
-      --muted: #a39e93;
-      --line: #2c2e28;
-      --accent: #ff5c33;
-      --accent-ink: #1a0c08;
-      --max: 1080px;
+      --bg: #07080d;
+      --ink: #f5f7fb;
+      --muted: #9aa3b8;
+      --line: rgba(255, 255, 255, 0.12);
+      --card: rgba(255, 255, 255, 0.045);
+      --accent: #d6ff4a;
+      --accent-ink: #12160a;
+      --max: 1120px;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
     body {
       margin: 0;
-      background: var(--bg);
       color: var(--ink);
-      font-family: "Bricolage Grotesque", sans-serif;
+      font-family: Manrope, sans-serif;
       font-size: 1.05rem;
-      line-height: 1.5;
-      font-weight: 400;
+      line-height: 1.55;
+      background:
+        radial-gradient(900px 500px at var(--mx, 70%) var(--my, 0%), rgba(214, 255, 74, 0.12), transparent 55%),
+        radial-gradient(700px 420px at 10% 20%, rgba(120, 150, 255, 0.16), transparent 50%),
+        var(--bg);
+      min-height: 100vh;
     }
     a { color: inherit; }
-    img { max-width: 100%; }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 
-    .wrap {
-      width: min(var(--max), calc(100% - 2.5rem));
-      margin-inline: auto;
+    .skip {
+      position: absolute;
+      left: 1rem;
+      top: -4rem;
+      background: var(--accent);
+      color: var(--accent-ink);
+      padding: 0.5rem 0.8rem;
+      z-index: 5;
     }
+    .skip:focus { top: 1rem; }
 
     .nav {
+      position: sticky;
+      top: 0.8rem;
+      z-index: 4;
+      width: min(var(--max), calc(100% - 1.5rem));
+      margin: 0.8rem auto 0;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 1rem;
-      padding: 1.15rem 0;
-      border-bottom: 1px solid var(--line);
-      position: sticky;
-      top: 0;
-      background: color-mix(in srgb, var(--bg) 88%, transparent);
-      backdrop-filter: blur(10px);
-      z-index: 2;
+      padding: 0.55rem 0.55rem 0.55rem 1rem;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: rgba(7, 8, 13, 0.72);
+      backdrop-filter: blur(16px);
     }
     .brand {
-      font-family: "IBM Plex Mono", monospace;
-      font-size: 0.78rem;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
+      font-family: Syne, sans-serif;
+      font-weight: 700;
       text-decoration: none;
+      letter-spacing: -0.03em;
+      white-space: nowrap;
     }
-    .nav-links {
-      display: flex;
-      gap: 1.25rem;
-      font-family: "IBM Plex Mono", monospace;
-      font-size: 0.75rem;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
+    .nav-links { display: flex; gap: 0.25rem; }
+    .nav-links a, .btn {
+      text-decoration: none;
+      border-radius: 999px;
+      padding: 0.55rem 0.9rem;
+      font-size: 0.92rem;
+      font-weight: 600;
     }
-    .nav-links a { text-decoration: none; color: var(--muted); }
-    .nav-links a:hover { color: var(--ink); }
+    .nav-links a { color: var(--muted); }
+    .nav-links a:hover { color: var(--ink); background: rgba(255,255,255,0.06); }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      border: 1px solid var(--line);
+      transition: transform 0.35s var(--ease), background 0.35s var(--ease), border-color 0.35s;
+    }
+    .btn:hover { transform: translateY(-2px); border-color: rgba(255,255,255,0.35); }
+    .btn.solid { background: var(--accent); color: var(--accent-ink); border-color: transparent; }
+    .btn.solid:hover { background: #e7ff86; }
 
-    .hero { padding: 4.5rem 0 3rem; }
-    .kicker {
-      font-family: "IBM Plex Mono", monospace;
-      font-size: 0.75rem;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--accent);
-      margin: 0 0 1rem;
+    .wrap { width: min(var(--max), calc(100% - 2rem)); margin-inline: auto; }
+    .hero { padding: 4.5rem 0 2rem; }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      color: var(--muted);
+      font-size: 0.92rem;
+      margin: 0 0 1.2rem;
+    }
+    .dot {
+      width: 0.55rem;
+      height: 0.55rem;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 0 0 rgba(214, 255, 74, 0.7);
+      animation: pulse 2.2s var(--ease) infinite;
     }
     h1 {
-      font-size: clamp(3.4rem, 10vw, 7.2rem);
-      line-height: 0.88;
-      letter-spacing: -0.045em;
-      font-weight: 680;
+      font-family: Syne, sans-serif;
+      font-weight: 800;
+      font-size: clamp(4rem, 12vw, 8.4rem);
+      line-height: 0.84;
+      letter-spacing: -0.06em;
       margin: 0;
     }
     .lede {
       max-width: 38rem;
-      margin: 1.6rem 0 0;
       color: var(--muted);
       font-size: 1.15rem;
+      margin: 1.4rem 0 0;
     }
-    .actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.8rem; }
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      text-decoration: none;
-      border: 1px solid var(--line);
-      padding: 0.7rem 1rem;
-      font-family: "IBM Plex Mono", monospace;
-      font-size: 0.78rem;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-    }
-    .btn.solid { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
-    .btn:hover { border-color: var(--ink); }
-    .btn.solid:hover { filter: brightness(1.05); }
+    .actions { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 1.6rem; }
 
-    .metrics {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      border-top: 1px solid var(--line);
-      border-bottom: 1px solid var(--line);
+    .marquee {
+      margin-top: 3rem;
+      overflow: hidden;
+      border-block: 1px solid var(--line);
+      mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
     }
-    .metric { padding: 1.4rem 1.2rem 1.5rem 0; }
-    .metric + .metric { border-left: 1px solid var(--line); padding-left: 1.2rem; }
-    .metric b {
-      display: block;
-      font-size: clamp(1.8rem, 4vw, 2.6rem);
-      letter-spacing: -0.04em;
-      font-weight: 680;
-      line-height: 1;
-    }
-    .metric span {
-      display: block;
-      margin-top: 0.45rem;
+    .track {
+      display: flex;
+      gap: 2.2rem;
+      width: max-content;
+      padding: 0.85rem 0;
+      animation: ticker 28s linear infinite;
       color: var(--muted);
-      font-family: "IBM Plex Mono", monospace;
-      font-size: 0.75rem;
-      letter-spacing: 0.02em;
+      font-weight: 600;
     }
+    .track span { white-space: nowrap; }
+    .marquee:hover .track { animation-play-state: paused; }
 
-    section { padding: 4.2rem 0; scroll-margin-top: 4.5rem; }
-    .section-label {
-      font-family: "IBM Plex Mono", monospace;
-      font-size: 0.75rem;
+    section { padding: 4.5rem 0; }
+    .label {
+      margin: 0 0 1rem;
+      color: var(--accent);
+      font-size: 0.82rem;
+      font-weight: 700;
       letter-spacing: 0.14em;
       text-transform: uppercase;
-      color: var(--muted);
-      margin: 0 0 1.4rem;
     }
     h2 {
-      font-size: clamp(2rem, 4vw, 3rem);
-      letter-spacing: -0.04em;
-      line-height: 1;
-      margin: 0 0 1rem;
-      font-weight: 680;
+      font-family: Syne, sans-serif;
+      font-size: clamp(2rem, 4vw, 3.2rem);
+      letter-spacing: -0.045em;
+      line-height: 0.95;
+      margin: 0 0 1.4rem;
     }
 
-    .feature {
-      background: var(--surface);
-      border: 1px solid var(--line);
-      padding: 1.6rem 1.5rem 1.4rem;
-    }
-    .feature p { color: var(--muted); max-width: 40rem; }
-    .pills { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-top: 1.2rem; }
-    .pills span {
-      font-family: "IBM Plex Mono", monospace;
-      font-size: 0.72rem;
-      letter-spacing: 0.03em;
-      border: 1px solid var(--line);
-      padding: 0.35rem 0.5rem;
-      color: var(--ink);
-    }
-
-    .grid {
+    .bento {
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: 1.4fr 1fr;
       gap: 0.8rem;
-      margin-top: 0.8rem;
     }
     .card {
+      position: relative;
+      overflow: hidden;
       border: 1px solid var(--line);
-      padding: 1.2rem 1.15rem 1.1rem;
+      border-radius: 1.4rem;
+      background: var(--card);
+      padding: 1.35rem 1.3rem 1.2rem;
+      transition: transform 0.45s var(--ease), border-color 0.45s, background 0.45s;
     }
-    .card h3, .feature h3 {
-      margin: 0.35rem 0 0.55rem;
-      font-size: 1.45rem;
-      letter-spacing: -0.03em;
+    .card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(115deg, transparent 35%, rgba(255,255,255,0.08), transparent 65%);
+      transform: translateX(-120%);
+      transition: transform 0.7s var(--ease);
+      pointer-events: none;
     }
-    .where {
-      font-family: "IBM Plex Mono", monospace;
-      font-size: 0.72rem;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--accent);
-      text-wrap: balance;
-    }
+    .card:hover { transform: translateY(-6px); border-color: rgba(214, 255, 74, 0.45); background: rgba(255,255,255,0.07); }
+    .card:hover::after { transform: translateX(120%); }
+    .feature { grid-row: span 2; }
+    .where { margin: 0; color: var(--muted); font-size: 0.88rem; }
+    .card h3 { margin: 0.4rem 0 0.55rem; font-family: Syne, sans-serif; font-size: 1.7rem; letter-spacing: -0.04em; }
     .card p { margin: 0; color: var(--muted); }
+    .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.7rem; margin-top: 1.4rem; }
+    .stat {
+      border-radius: 1rem;
+      padding: 0.85rem 0.75rem;
+      background: rgba(0,0,0,0.28);
+      border: 1px solid var(--line);
+    }
+    .stat b {
+      display: block;
+      font-family: Syne, sans-serif;
+      font-size: clamp(1.5rem, 3vw, 2.1rem);
+      letter-spacing: -0.04em;
+      line-height: 1;
+    }
+    .stat span { display: block; margin-top: 0.35rem; color: var(--muted); font-size: 0.8rem; }
+    .pills { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 1.1rem; }
+    .pills span {
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      padding: 0.28rem 0.6rem;
+      font-size: 0.8rem;
+      color: var(--ink);
+    }
+    .side { display: grid; gap: 0.8rem; }
 
-    .roles { display: flex; flex-direction: column; }
+    .roles { display: grid; gap: 0; }
     .role {
       display: grid;
-      grid-template-columns: 11rem 1fr;
-      gap: 1.5rem;
+      grid-template-columns: 11.5rem 1fr;
+      gap: 1.2rem;
       padding: 1.15rem 0;
       border-top: 1px solid var(--line);
+      transition: padding-left 0.4s var(--ease);
     }
     .role:last-child { border-bottom: 1px solid var(--line); }
-    .when {
-      font-family: "IBM Plex Mono", monospace;
-      font-size: 0.78rem;
-      color: var(--muted);
-    }
-    .role h3 { margin: 0; font-size: 1.15rem; letter-spacing: -0.02em; }
+    .role:hover { padding-left: 0.4rem; }
+    .when { margin: 0; color: var(--muted); font-size: 0.9rem; }
+    .role h3 { margin: 0; font-size: 1.12rem; }
     .role p { margin: 0.25rem 0 0; color: var(--muted); }
 
-    .skills {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 1.5rem 2rem;
+    .skills { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.8rem; }
+    .skills article {
+      border-radius: 1.2rem;
+      border: 1px solid var(--line);
+      padding: 1.1rem 1rem;
+      background: var(--card);
     }
-    .skills h3 {
-      margin: 0 0 0.4rem;
-      font-family: "IBM Plex Mono", monospace;
-      font-size: 0.75rem;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--accent);
-      font-weight: 500;
-    }
+    .skills h3 { margin: 0 0 0.4rem; font-family: Syne, sans-serif; letter-spacing: -0.03em; }
     .skills p { margin: 0; color: var(--muted); }
 
-    .contact-line {
-      font-size: clamp(1.6rem, 4vw, 2.6rem);
-      letter-spacing: -0.04em;
-      font-weight: 680;
+    .mail {
+      font-family: Syne, sans-serif;
+      font-size: clamp(1.6rem, 4vw, 3rem);
+      letter-spacing: -0.045em;
       text-decoration: none;
-      border-bottom: 2px solid var(--accent);
+      background-image: linear-gradient(currentColor, currentColor);
+      background-size: 0 2px;
+      background-repeat: no-repeat;
+      background-position: 0 100%;
+      transition: background-size 0.45s var(--ease), color 0.3s;
     }
-    .contact-line:hover { color: var(--accent); }
-    .fine {
-      margin-top: 1rem;
-      color: var(--muted);
-      font-family: "IBM Plex Mono", monospace;
-      font-size: 0.78rem;
-    }
+    .mail:hover { background-size: 100% 2px; color: var(--accent); }
+    .fine { color: var(--muted); }
     .fine a { color: var(--ink); }
 
-    footer {
-      border-top: 1px solid var(--line);
-      padding: 1.2rem 0 2rem;
-      color: var(--muted);
-      font-family: "IBM Plex Mono", monospace;
-      font-size: 0.75rem;
-      display: flex;
-      justify-content: space-between;
-      gap: 1rem;
+    .reveal { animation: rise 0.9s var(--ease) both; }
+    .d1 { animation-delay: 0.08s; }
+    .d2 { animation-delay: 0.16s; }
+    .d3 { animation-delay: 0.24s; }
+    .d4 { animation-delay: 0.32s; }
+
+    @keyframes rise {
+      from { opacity: 0; transform: translateY(22px); }
+      to { opacity: 1; transform: none; }
+    }
+    @keyframes ticker {
+      to { transform: translateX(-50%); }
+    }
+    @keyframes pulse {
+      70% { box-shadow: 0 0 0 8px rgba(214, 255, 74, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(214, 255, 74, 0); }
     }
 
-    :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
-
-    @media (max-width: 760px) {
-      .nav-links { gap: 0.8rem; }
-      .metrics, .grid, .skills, .role { grid-template-columns: 1fr; }
-      .metric + .metric { border-left: 0; border-top: 1px solid var(--line); padding-left: 0; }
-      .hero { padding-top: 2.8rem; }
-      footer { flex-direction: column; }
+    @media (max-width: 860px) {
+      .bento, .skills, .role, .stats { grid-template-columns: 1fr; }
+      .feature { grid-row: auto; }
+      .hero { padding-top: 2.6rem; }
+      .nav { border-radius: 1.2rem; }
+    }
+    @media (max-width: 640px) {
+      .nav { padding-left: 0.75rem; }
+      .brand { font-size: 0.92rem; }
+      .nav-links a { padding: 0.45rem 0.45rem; font-size: 0.82rem; }
     }
     @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+      }
       html { scroll-behavior: auto; }
     }
   </style>
 </head>
 <body>
-  <header class="wrap nav">
+  <a class="skip" href="#work">Skip to work</a>
+  <header class="nav">
     <a class="brand" href="#top">Helmi Rezgui</a>
     <nav class="nav-links" aria-label="Page">
       <a href="#work">Work</a>
@@ -276,55 +307,52 @@
 
   <main id="top">
     <div class="wrap hero">
-      <p class="kicker">AI Engineer · Tunis</p>
-      <h1>Helmi<br>Rezgui</h1>
-      <p class="lede">I integrate language models into production APIs. At Nexbuild I work on TravauxIA, which turns a tradesperson’s description of a job into a priced quote for French clients.</p>
-      <div class="actions">
+      <p class="eyebrow reveal"><span class="dot" aria-hidden="true"></span> AI engineer · Tunis · Nexbuild</p>
+      <h1 class="reveal d1">Helmi<br>Rezgui</h1>
+      <p class="lede reveal d2">I integrate language models into production APIs. At Nexbuild I work on TravauxIA, which turns a tradesperson’s description of a job into a priced quote for French clients.</p>
+      <div class="actions reveal d3">
         <a class="btn solid" href="mailto:helmiielrezgui@gmail.com">Email</a>
         <a class="btn" href="https://github.com/Helmi-Rezgui">GitHub</a>
         <a class="btn" href="https://www.linkedin.com/in/helmi-rezgui">LinkedIn</a>
       </div>
-    </div>
-
-    <div class="wrap">
-      <div class="metrics" aria-label="Selected results">
-        <div class="metric">
-          <b>181 / 190</b>
-          <span>Real quotes generated</span>
-        </div>
-        <div class="metric">
-          <b>~20s</b>
-          <span>Simple repairs, end to end</span>
-        </div>
-        <div class="metric">
-          <b>8×</b>
-          <span>Lower cost per quote, $0.51 to $0.06</span>
+      <div class="marquee reveal d4" aria-hidden="true">
+        <div class="track">
+          <span>Python</span><span>FastAPI</span><span>Pydantic</span><span>PostgreSQL</span><span>pgvector</span><span>Alembic</span><span>Angular</span><span>Spring Boot</span><span>.NET</span><span>Node.js</span>
+          <span>Python</span><span>FastAPI</span><span>Pydantic</span><span>PostgreSQL</span><span>pgvector</span><span>Alembic</span><span>Angular</span><span>Spring Boot</span><span>.NET</span><span>Node.js</span>
         </div>
       </div>
     </div>
 
     <section id="work">
       <div class="wrap">
-        <p class="section-label">Selected work</p>
-        <article class="feature">
-          <p class="where">Nexbuild · Jul 2026 — Present · Lac 2, Tunis</p>
-          <h3>TravauxIA</h3>
-          <p>A four-role pipeline reads the request, picks the work items, measures them, and reviews the result. Quantities and prices are computed by the server. The model’s output is checked again before the tradesperson sees it. Uncovered work is marked to be priced instead of being invented.</p>
-          <div class="pills">
-            <span>Python</span><span>FastAPI</span><span>Pydantic</span><span>PostgreSQL</span><span>pgvector</span><span>Alembic</span>
+        <p class="label">Selected work</p>
+        <h2>Shipped, then measured.</h2>
+        <div class="bento">
+          <article class="card feature">
+            <p class="where">Nexbuild · Jul 2026 — Present · Lac 2, Tunis</p>
+            <h3>TravauxIA</h3>
+            <p>A four-role pipeline reads the request, picks the work items, measures them, and reviews the result. Quantities and prices are computed by the server. The model’s output is checked again before the tradesperson sees it. Uncovered work is marked to be priced instead of being invented.</p>
+            <div class="stats">
+              <div class="stat"><b data-count="181" data-suffix=" / 190">181 / 190</b><span>Real quotes generated</span></div>
+              <div class="stat"><b data-count="20" data-prefix="~" data-suffix="s">~20s</b><span>Simple repairs, end to end</span></div>
+              <div class="stat"><b data-count="8" data-suffix="×">8×</b><span>Cost down, $0.51 to $0.06</span></div>
+            </div>
+            <div class="pills">
+              <span>Python</span><span>FastAPI</span><span>Pydantic</span><span>PostgreSQL</span><span>pgvector</span><span>Alembic</span>
+            </div>
+          </article>
+          <div class="side">
+            <article class="card">
+              <p class="where">Sagemcom · 2025</p>
+              <h3>Production management</h3>
+              <p>Clean Architecture on .NET and Angular, role-based screens, and Power BI. Automating the order lifecycle cut management time by 35%.</p>
+            </article>
+            <article class="card">
+              <p class="where">FRTN Technologies · 2025–2026</p>
+              <h3>School platforms</h3>
+              <p>A CRM for attendance and grades, and a quiz platform for teachers. Angular and Spring Boot, shipped with the clients.</p>
+            </article>
           </div>
-        </article>
-        <div class="grid">
-          <article class="card">
-            <p class="where">Sagemcom · 2025</p>
-            <h3>Production management</h3>
-            <p>Clean Architecture on .NET and Angular, role-based screens, and Power BI. Automating the order lifecycle cut management time by 35%.</p>
-          </article>
-          <article class="card">
-            <p class="where">FRTN Technologies · 2025–2026</p>
-            <h3>School platforms</h3>
-            <p>A CRM for attendance and grades, and a quiz platform for teachers. Angular and Spring Boot, shipped and maintained with the clients.</p>
-          </article>
           <article class="card">
             <p class="where">GoSwitchHome · 2024</p>
             <h3>Home exchange</h3>
@@ -341,7 +369,8 @@
 
     <section id="experience">
       <div class="wrap">
-        <p class="section-label">Experience</p>
+        <p class="label">Experience</p>
+        <h2>Where it was built.</h2>
         <div class="roles">
           <article class="role">
             <p class="when">Jul 2026 — Present</p>
@@ -384,28 +413,28 @@
 
     <section id="stack">
       <div class="wrap">
-        <p class="section-label">Stack</p>
+        <p class="label">Stack</p>
         <div class="skills">
-          <div>
+          <article>
             <h3>AI</h3>
             <p>Language models on OpenAI-compatible APIs, structured outputs, pgvector, output checks, quote evaluation.</p>
-          </div>
-          <div>
+          </article>
+          <article>
             <h3>Backend</h3>
             <p>Python, FastAPI, Spring Boot, .NET, Node.js. PostgreSQL, SQL Server, MongoDB.</p>
-          </div>
-          <div>
+          </article>
+          <article>
             <h3>Interface</h3>
             <p>Angular, TypeScript, React. Power BI for the numbers people actually use.</p>
-          </div>
+          </article>
         </div>
       </div>
     </section>
 
     <section id="contact">
       <div class="wrap">
-        <p class="section-label">Contact</p>
-        <a class="contact-line" href="mailto:helmiielrezgui@gmail.com">helmiielrezgui@gmail.com</a>
+        <p class="label">Contact</p>
+        <a class="mail" href="mailto:helmiielrezgui@gmail.com">helmiielrezgui@gmail.com</a>
         <p class="fine">Ben Arous, Tunisia · Arabic native · English advanced · French intermediate<br>
           <a href="https://github.com/Helmi-Rezgui">github.com/Helmi-Rezgui</a> ·
           <a href="https://www.linkedin.com/in/helmi-rezgui">linkedin.com/in/helmi-rezgui</a>
@@ -414,9 +443,40 @@
     </section>
   </main>
 
-  <footer class="wrap">
-    <span>Helmi Rezgui</span>
-    <span>AI engineer</span>
-  </footer>
+  <script>
+    const root = document.documentElement;
+    if (window.matchMedia("(pointer: fine)").matches) {
+      window.addEventListener("pointermove", (event) => {
+        root.style.setProperty("--mx", (event.clientX / innerWidth * 100) + "%");
+        root.style.setProperty("--my", (event.clientY / innerHeight * 100) + "%");
+      }, { passive: true });
+    }
+
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (!reduce && "IntersectionObserver" in window) {
+      const stats = document.querySelectorAll("[data-count]");
+      const seen = new WeakSet();
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting || seen.has(entry.target)) return;
+          seen.add(entry.target);
+          const el = entry.target;
+          const end = Number(el.dataset.count);
+          const prefix = el.dataset.prefix || "";
+          const suffix = el.dataset.suffix || "";
+          const start = performance.now();
+          const duration = 900;
+          function frame(now) {
+            const t = Math.min(1, (now - start) / duration);
+            const eased = 1 - Math.pow(1 - t, 3);
+            el.textContent = prefix + Math.round(end * eased) + suffix;
+            if (t < 1) requestAnimationFrame(frame);
+          }
+          requestAnimationFrame(frame);
+        });
+      }, { threshold: 0.6 });
+      stats.forEach((el) => observer.observe(el));
+    }
+  </script>
 </body>
 </html>
